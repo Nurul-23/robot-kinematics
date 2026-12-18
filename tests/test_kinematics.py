@@ -29,6 +29,7 @@ def test_integrasi_seperempat_lingkaran():
 
     assert th == pytest.approx(math.pi / 2, abs=1e-6)
 
+
 def test_inverse_kebalikan_forward():
     vl, vr = inverse(0.4, 0.8, L)
     v, w = forward(vl, vr, L)

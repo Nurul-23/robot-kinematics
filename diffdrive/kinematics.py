@@ -24,7 +24,6 @@ def integrate_pose(
     )
     return x, y, theta
 
-
 def inverse(
     v: float, w: float, wheel_base: float
 ) -> tuple[float, float]:
