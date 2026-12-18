@@ -23,12 +23,3 @@ def integrate_pose(
         math.cos(theta + w * dt),
     )
     return x, y, theta
-
-
-def inverse(
-    v: float, w: float, wheel_base: float
-) -> tuple[float, float]:
-    """Kecepatan linier dan sudut menjadi kecepatan roda kiri/kanan."""
-    v_left = v - (w * wheel_base / 2.0)
-    v_right = v + (w * wheel_base / 2.0)
-    return v_left, v_right
