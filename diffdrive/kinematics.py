@@ -31,3 +31,16 @@ def inverse(
     v_left = v - (w * wheel_base / 2.0)
     v_right = v + (w * wheel_base / 2.0)
     return v_left, v_right
+
+
+def saturate_wheel_speeds(
+    v_left: float, v_right: float, max_speed: float
+) -> tuple[float, float]:
+    """Batasi kecepatan roda tanpa mengubah rasio kecepatan."""
+    max_wheel_speed = max(abs(v_left), abs(v_right))
+
+    if max_wheel_speed <= max_speed:
+        return v_left, v_right
+
+    scale = max_speed / max_wheel_speed
+    return v_left * scale, v_right * scale
